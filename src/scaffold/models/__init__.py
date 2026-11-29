@@ -225,3 +225,7 @@ __all__ += ["CandidateWorkPermission"]
 
 from scaffold.models.application.answers_logs import AnswersLog
 __all__ += ["AnswersLog"]
+
+from scaffold.models.gupy_connection import GupyConnection, GupyCredential, GupyEnrollmentData
+
+__all__ += ["GupyConnection", "GupyCredential", "GupyEnrollmentData"]
