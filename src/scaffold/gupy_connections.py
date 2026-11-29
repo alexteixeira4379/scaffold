@@ -38,9 +38,7 @@ def utcnow():
 
 
 def gupy_environment():
-    environment = os.getenv("GUPY_INTEGRATION_ENVIRONMENT") or os.getenv(
-        "EMAIL_ENVIRONMENT", "test"
-    )
+    environment = os.getenv("EMAIL_ENVIRONMENT", "test")
     if not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,31}", environment):
         raise ValueError("gupy_environment_invalid")
     return environment

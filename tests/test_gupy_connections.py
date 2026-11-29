@@ -14,6 +14,7 @@ from scaffold.gupy_connections import (
     PROFILE_REQUESTED,
     GupyConnectionStore,
     connection_ready,
+    gupy_environment,
     utcnow,
 )
 from scaffold.gupy_enrollment import (
@@ -52,7 +53,7 @@ def enum_sqlite(type_, compiler, **kw):
 @pytest.fixture
 async def factory(tmp_path, monkeypatch):
     monkeypatch.setenv("GUPY_INTEGRATION_ENABLED", "true")
-    monkeypatch.setenv("GUPY_INTEGRATION_ENVIRONMENT", "test")
+    monkeypatch.setenv("EMAIL_ENVIRONMENT", "test")
     engine = create_async_engine(f"sqlite+aiosqlite:///{tmp_path}/gupy.db")
     models = (
         Candidate,
@@ -118,6 +119,13 @@ async def factory(tmp_path, monkeypatch):
         )
     yield factory
     await engine.dispose()
+
+
+def test_gupy_uses_the_email_mailbox_namespace(monkeypatch):
+    monkeypatch.setenv("EMAIL_ENVIRONMENT", "prod-mail")
+    assert gupy_environment() == "prod-mail"
+    monkeypatch.delenv("EMAIL_ENVIRONMENT")
+    assert gupy_environment() == "test"
 
 
 async def events(factory):

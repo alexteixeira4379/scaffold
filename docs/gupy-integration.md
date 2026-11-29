@@ -20,4 +20,4 @@ Os eventos usam a outbox do serviço que atualizou o estado. Além do envelope p
 | `gupy.profile.sync.requested` | `login-bridge.gupy.profile` | Conta disponível e revisão de perfil pendente |
 | `gupy.integration.ready` | `matching.lifecycle` e `ats-application.lifecycle` | Conta e sessão disponíveis, última revisão aplicada |
 
-`GUPY_INTEGRATION_ENABLED` controla o início do cadastro e da sincronização a partir das APIs. Começa desativada. `GUPY_INTEGRATION_ENVIRONMENT` precisa identificar o mesmo ambiente em todos os processos e nas caixas do Email API. Quando não informada, usa `EMAIL_ENVIRONMENT` e, se esta também estiver ausente, `test`.
+`GUPY_INTEGRATION_ENABLED` controla o início do cadastro e da sincronização a partir das APIs. Começa desativada. Use o mesmo `EMAIL_ENVIRONMENT` do Email API nos serviços da integração para localizar as caixas existentes. Na ausência dessa variável, o identificador de caixa continua sendo `test`, conforme o padrão do Email API.
