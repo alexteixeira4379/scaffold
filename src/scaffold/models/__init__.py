@@ -229,3 +229,5 @@ __all__ += ["AnswersLog"]
 from scaffold.models.gupy_connection import GupyConnection, GupyCredential, GupyEnrollmentData
 
 __all__ += ["GupyConnection", "GupyCredential", "GupyEnrollmentData"]
+
+from scaffold.models import career as career
